@@ -1,287 +1,743 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harini Portfolio</title>
+
+<title>Harini Nataraj | Portfolio</title>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 <style>
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
-body{
+
+body {
     font-family: Arial, sans-serif;
-    /* 🌊 Bluish green gradient */
-    background: linear-gradient(135deg, #00c9a7, #0077b6);
-    color: #fff;
-    line-height: 1.6;
+    background: linear-gradient(135deg, #101827, #172c40);
+    color: #f5f5f5;
+    line-height: 1.7;
 }
-header{
+
+html {
+    scroll-padding-top: 85px;
+}
+
+header {
     position: fixed;
     top: 0;
     width: 100%;
-    background-color: rgba(0,0,0,0.3);
-    backdrop-filter: blur(5px);
     z-index: 1000;
+    background: rgba(16, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #34465a;
 }
-.navbar{
+
+.navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 8%;
-    flex-wrap: wrap;
+    padding: 16px 8%;
 }
-.logo{
+
+.logo {
+    color: #55d6be;
     font-size: 22px;
     font-weight: bold;
-    color: #ffdd57;
 }
-.navbar ul{
+
+.navbar ul {
     display: flex;
     list-style: none;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 18px;
 }
-.navbar ul li a{
+
+.navbar a {
     text-decoration: none;
     color: white;
-    padding: 6px 10px;
-    border-radius: 5px;
-    background-color: rgba(255,255,255,0.2);
     transition: 0.3s;
 }
-.navbar ul li a:hover{
-    background-color: #ffdd57;
-    color: black;
+
+.navbar a:hover {
+    color: #55d6be;
 }
-section{
-    padding: 110px 8% 60px;
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: #55d6be;
+    border: 1px solid #55d6be;
+    padding: 5px 12px;
+    font-size: 22px;
+    cursor: pointer;
 }
-#Home{
+
+section {
+    padding: 100px 8% 55px;
+    scroll-margin-top: 60px;
+}
+
+h2 {
+    color: #55d6be;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+#Home {
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+    flex-direction: column;
     padding-top: 140px;
 }
-#Home h1{
-    font-size: 45px;
-    color: #ffdd57;
-}
-#Home h3{
+
+#Home h1 {
+    font-size: 48px;
+    color: #55d6be;
     margin-bottom: 10px;
-    color: #ffffff;
 }
-#Home p{
-    max-width: 700px;
-    margin: auto;
-}
-#Home a{
-    display: inline-block;
-    margin-top: 15px;
-    padding: 10px 18px;
-    background-color: #ffdd57;
-    color: black;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: 0.3s;
-}
-#Home a:hover{
-    background-color: white;
-}
-#Home img{
-    margin-top: 20px;
-    width: 200px;
-    max-width: 80%;
-    border-radius: 10px;
-    border: 3px solid #ffdd57;
-    transition: 0.3s;
-}
-#Home img:hover{
-    transform: scale(1.05);
-}
-section h2{
+
+#Home h3 {
+    font-size: 22px;
     margin-bottom: 15px;
-    color: #ffdd57;
 }
-#Project div{
-    background-color: rgba(255,255,255,0.15);
-    padding: 15px;
-    margin: 10px 0;
-    border-radius: 8px;
-    border-left: 5px solid #ffdd57;
+
+#Home p {
+    max-width: 650px;
+    color: #c6d0dc;
+}
+
+.profile-img {
+    width: 170px;
+    height: 170px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 50%;
+    border: 3px solid #55d6be;
+    margin: 25px 0;
+    background: #203247;
+}
+.btn {
+    display: inline-block;
+    background: #55d6be;
+    color: #101827;
+    padding: 11px 23px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
     transition: 0.3s;
 }
-#Project div:hover{
-    transform: translateX(10px);
-    background-color: rgba(255,255,255,0.25);
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
 }
-ul{
-    padding-left: 20px;
+
+.section-text {
+    color: #c6d0dc;
+    max-width: 850px;
 }
-ul li{
-    margin: 6px 0;
-    transition: 0.3s;
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
 }
-ul li:hover{
-    transform: translateX(5px);
-}
-form{
-    background-color: rgba(255,255,255,0.15);
-    padding: 20px;
+
+.card {
+    background: #203247;
+    padding: 22px;
     border-radius: 10px;
-    max-width: 450px;
+    border: 1px solid #344b60;
+    transition: 0.3s;
 }
-input, textarea{
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #55d6be;
+}
+
+.card h3 {
+    color: #55d6be;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #c6d0dc;
+}
+
+ul.details {
+    padding-left: 22px;
+    color: #c6d0dc;
+}
+
+ul.details li {
+    margin: 10px 0;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    padding: 9px 18px;
+    background: #203247;
+    border: 1px solid #55d6be;
+    border-radius: 20px;
+    color: #55d6be;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: #55d6be;
+    color: #101827;
+}
+
+.contact-container {
+    max-width: 550px;
+}
+
+form {
+    background: #203247;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #344b60;
+}
+
+input, textarea {
     width: 100%;
-    padding: 10px;
-    margin-top: 5px;
-    border: none;
-    border-radius: 5px;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #52677c;
+    border-radius: 6px;
+    background: #101827;
+    color: white;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
 }
-input:hover, textarea:hover{
-    background-color: #e0f7fa;
-    color: black;
+
+input:focus, textarea:focus {
+    outline: 2px solid #55d6be;
 }
-button{
-    margin-top: 10px;
-    padding: 10px 15px;
-    background-color: #ffdd57;
+
+textarea {
+    resize: vertical;
+}
+
+.send-btn {
+    width: 100%;
+    padding: 13px;
+    background: #55d6be;
+    color: #101827;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
 }
-button:hover{
-    background-color: white;
-    transform: scale(1.05);
+
+.send-btn:hover {
+    background: white;
 }
-footer{
+
+.send-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#form-status {
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.contact-links {
+    margin-top: 25px;
+    line-height: 2;
+}
+
+.contact-links a {
+    color: #55d6be;
+    text-decoration: none;
+}
+
+footer {
     text-align: center;
-    padding: 20px;
-    background-color: rgba(0,0,0,0.3);
+    padding: 22px;
+    background: #101827;
+    color: #aab7c5;
+    border-top: 1px solid #34465a;
 }
-@media (max-width: 900px){
-    .navbar{
-        flex-direction: column;
-        align-items: flex-start;
-    }
 
-    .navbar ul{
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .navbar ul li a{
+@media(max-width: 900px) {
+    .menu-toggle {
         display: block;
-        width: 100%;
     }
 
-    #Home h1{
-        font-size: 32px;
+    .navbar ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #172c40;
+        flex-direction: column;
+        padding: 20px 8%;
+        gap: 15px;
+    }
+
+    .navbar ul.active {
+        display: flex;
     }
 }
-@media (max-width: 600px){
-    section{
-        padding: 100px 5% 50px;
+
+@media(max-width: 600px) {
+    .navbar {
+        padding: 14px 5%;
     }
 
-    #Home h1{
-        font-size: 28px;
+    section {
+        padding: 85px 5% 45px;
     }
 
-    #Home p{
-        font-size: 14px;
+    #Home h1 {
+        font-size: 35px;
     }
 
-    form{
-        width: 100%;
+    #Home h3 {
+        font-size: 18px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
     }
 }
 </style>
 </head>
+
 <body>
+
+<!-- NAVBAR -->
+
 <header>
-    <nav class="navbar">
-        <div class="logo">Harini Nataraj</div>
-<ul>
-            <li><a href="#Home">Home</a></li>
-            <li><a href="#About">About</a></li>
-            <li><a href="#Project">Projects</a></li>
-            <li><a href="#Experience">Experience</a></li>
-            <li><a href="#Education">Education</a></li>
-            <li><a href="#Certificate">Certificate</a></li>
-            <li><a href="#Skills">Skills</a></li>
-            <li><a href="#Achievements">Achievements</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<nav class="navbar">
+
+    <div class="logo">Harini Nataraj</div>
+
+    <button class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <ul id="navLinks">
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#About">About</a></li>
+        <li><a href="#Project">Projects</a></li>
+        <li><a href="#Education">Education</a></li>
+        <li><a href="#Certificate">Certificates</a></li>
+        <li><a href="#Skills">Skills</a></li>
+        <li><a href="#Achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
 </header>
+
+<!-- HOME -->
+
 <section id="Home">
+
     <h1>Harini Nataraj</h1>
-    <h3>Student | Aspiring Web Developer</h3>
-    <p>I am learning HTML, CSS, and JavaScript by building projects.</p>
-<a href="#contact">Contact Me</a>
-<br><br>
-    <img src="myphoto.jpeg" alt="Profile Image">
+
+    <h3>IT Student | Aspiring Software Developer</h3>
+
+    <p>
+        Passionate about web development and software technologies.
+        I enjoy learning new skills and building practical projects
+        using modern technologies.
+    </p>
+
+    <img src="myphoto.jpeg"
+         alt="Harini Nataraj"
+         class="profile-img">
+
+    <a href="#contact" class="btn">Contact Me</a>
+
 </section>
+
+<!-- ABOUT -->
+
 <section id="About">
+
     <h2>About Me</h2>
-    <p>College student interested in web development.</p>
+
+    <p class="section-text">
+        I am a B.Tech Information Technology student at Jerusalem
+        College of Engineering. I am interested in software development,
+        web technologies and problem-solving.
+
+        I enjoy creating user-friendly websites and continuously
+        improving my technical knowledge through hands-on projects
+        and learning experiences.
+    </p>
+
 </section>
+
+<!-- PROJECTS -->
+
 <section id="Project">
-    <h2>Projects</h2>
-<div>
-        <h3>Portfolio Website</h3>
-        <p>Built using HTML & CSS.</p>
+
+    <h2>My Projects</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Personal Portfolio Website</h3>
+            <p>
+                A responsive personal portfolio website developed
+                using HTML, CSS and JavaScript to showcase my skills
+                and projects.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Leaf & Latte</h3>
+            <p>
+                A cafe and bookstore website concept featuring a
+                clean layout, elegant typography and a soft color palette.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Birthday QR Website</h3>
+            <p>
+                A personalized birthday website created using
+                HTML, CSS and JavaScript with an interactive experience.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Web Development Projects</h3>
+            <p>
+                Practical frontend development projects created
+                to improve my HTML, CSS and JavaScript skills.
+            </p>
+        </div>
+
     </div>
- <div>
-        <h3>Login Page</h3>
-        <p>Simple login form.</p>
-    </div>
+
 </section>
-<section id="Experience">
-    <h2>Experience</h2>
-    <p>Learning through projects and practice.</p>
-</section>
+
+<!-- EDUCATION -->
+
 <section id="Education">
+
     <h2>Education</h2>
-    <p>B.Tech Information Technology</p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>B.Tech Information Technology</h3>
+            <p>Jerusalem College of Engineering</p>
+            <p>2024 – 2028</p>
+        </div>
+
+    </div>
+
 </section>
+
+<!-- CERTIFICATES -->
+
 <section id="Certificate">
-    <h2>Certificates</h2>
-    <ul>
-        <li>HTML Basics</li>
-        <li>Excel Dashboard</li>
-    </ul>
+
+    <h2>Certifications & Learning</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Deloitte – Forage</h3>
+            <p>Data Analytics Job Simulation</p>
+        </div>
+
+        <div class="card">
+            <h3>Tata – Forage</h3>
+            <p>Cybersecurity Analyst Job Simulation</p>
+        </div>
+
+        <div class="card">
+            <h3>Microsoft – SkillUp</h3>
+            <p>Excel Dashboard for Beginners</p>
+        </div>
+
+        <div class="card">
+            <h3>HP</h3>
+            <p>AI for Beginners</p>
+        </div>
+
+    </div>
+
 </section>
+
+<!-- SKILLS -->
+
 <section id="Skills">
-    <h2>Skills</h2>
-    <ul>
-        <li>HTML</li>
-        <li>CSS</li>
-        <li>JavaScript</li>
-    </ul>
+
+    <h2>Technical Skills</h2>
+
+    <div class="skill-list">
+
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">Java</span>
+        <span class="skill">Python</span>
+        <span class="skill">C</span>
+        <span class="skill">C++</span>
+        <span class="skill">Microsoft Excel</span>
+        <span class="skill">Canva</span>
+
+    </div>
+
 </section>
+
+<!-- ACHIEVEMENTS -->
+
 <section id="Achievements">
-    <h2>Achievements</h2>
-    <ul>
-        <li>Cybersecurity Internship</li>
-        <li>Portfolio Website Built</li>
+
+    <h2>Activities & Achievements</h2>
+
+    <ul class="details">
+        <li>Participated in CTF cybersecurity events.</li>
+        <li>Participated in Quant-A-Thon 2026.</li>
+        <li>Completed practical projects in web development.</li>
+        <li>Completed industry-based virtual job simulations.</li>
     </ul>
+
 </section>
+
+<!-- CONTACT -->
+
 <section id="contact">
-    <h2>Contact</h2>
-    <form>
-        <input type="text" placeholder="Name">
-        <input type="email" placeholder="Email">
-        <textarea rows="4" placeholder="Message"></textarea>
-        <button type="submit">Send</button>
-    </form>
-    <p>Email: harininataraj2006@gmail.com</p>
-    <a href="www.linkedin.com/in/harini-nataraj-89395231a">linkedin</a>
+
+    <h2>Contact Me</h2>
+
+    <p class="section-text">
+        Have a project idea or opportunity?
+        Feel free to send me a message.
+    </p>
+
+    <div class="contact-container">
+
+        <form id="contact-form">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Your Name"
+                required>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Your Email"
+                required>
+
+            <textarea
+                name="message"
+                rows="5"
+                placeholder="Your Message"
+                required></textarea>
+
+            <button
+                type="submit"
+                class="send-btn"
+                id="sendBtn">
+                Send Message
+            </button>
+
+            <p id="form-status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="contact-links">
+
+            <p>
+                Email:
+                <a href="mailto:harininataraj2006@gmail.com">
+                    harininataraj2006@gmail.com
+                </a>
+            </p>
+
+            <p>
+                LinkedIn:
+                <a href="https://linkedin.com/in/harininataraj014"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn Profile
+                </a>
+            </p>
+
+            <p>
+                GitHub:
+                <a href="https://github.com/harinisn-14"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub Profile
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
 </section>
+
+<!-- FOOTER -->
+
 <footer>
-    <p>Harini Nataraj © 2026</p>
+    <p>© 2026 Harini Nataraj. All Rights Reserved.</p>
 </footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// EMAILJS INITIALIZATION
+
+const PUBLIC_KEY = "1m_3v9pEOrX5ZYpH6";
+const SERVICE_ID = "service_zn1xl0h";
+const TEMPLATE_ID = "template_dgiaed8";
+
+if (typeof emailjs !== "undefined") {
+    emailjs.init({
+        publicKey: PUBLIC_KEY
+    });
+} else {
+    console.error("EmailJS library failed to load.");
+}
+
+
+// MOBILE NAVBAR
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
+
+// CLOSE MENU AFTER CLICKING
+
+document.querySelectorAll("#navLinks a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.textContent = "☰";
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+
+// CONTACT FORM
+
+const contactForm = document.getElementById("contact-form");
+const sendBtn = document.getElementById("sendBtn");
+const formStatus = document.getElementById("form-status");
+
+contactForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (typeof emailjs === "undefined") {
+
+        formStatus.style.color = "#ff7777";
+        formStatus.textContent =
+            "Email service is unavailable. Please refresh the page.";
+
+        return;
+
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+
+    formStatus.textContent = "";
+    formStatus.style.color = "#55d6be";
+
+    try {
+
+        const response = await emailjs.sendForm(
+            SERVICE_ID,
+            TEMPLATE_ID,
+            contactForm
+        );
+
+        console.log("EmailJS Success:", response);
+
+        formStatus.style.color = "#55d6be";
+
+        formStatus.textContent =
+            "Message sent successfully! Thank you.";
+
+        contactForm.reset();
+
+    }
+
+    catch(error) {
+
+        console.error("EmailJS Error:", error);
+
+        formStatus.style.color = "#ff7777";
+
+        formStatus.textContent =
+            "Message failed: " +
+            (error.text || error.message || "Unknown error. Check Console.");
+
+    }
+
+    finally {
+
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send Message";
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
